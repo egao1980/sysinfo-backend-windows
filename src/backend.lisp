@@ -11,7 +11,17 @@ exists but supports nothing."))
   "Make a Windows backend the default (*SYSINFO-BACKEND*). → the backend."
   (setf si:*sysinfo-backend* (make-windows-sysinfo-backend)))
 
-;;; Contract stub: no metric yet.
+;;; Defined in cpu.lisp, which loads later.
+#+(or windows win32)
+(declaim (ftype (function () t) %read-cpu-frequency))
+
+;;; Everything but the load average (Windows has none). No method off Windows.
 (defmethod si:backend-supports-p ((b windows-sysinfo-backend) metric)
-  (declare (ignore metric))
-  nil)
+  #+(or windows win32)
+  (case metric
+    (:load-average nil)
+    ;; Only when the OS answers (a VM may not): the same probe as the method.
+    (:cpu-frequency (and (%read-cpu-frequency) t))
+    (t (and (member metric si:+metrics+) t)))
+  #-(or windows win32)
+  (progn metric nil))

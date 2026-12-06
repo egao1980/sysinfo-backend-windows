@@ -11,6 +11,15 @@
                (:file "backend")
                ;; Pure helpers: loaded and tested on every OS.
                (:file "util")
+               ;; Win32 callers. SBCL itself has only :win32; :windows comes
+               ;; from trivial-features (with cffi), which may load after
+               ;; ASDF has planned this system.
+               (:file "ffi" :if-feature (:or :windows :win32))
+               (:file "cpu" :if-feature (:or :windows :win32))
+               (:file "memory" :if-feature (:or :windows :win32))
+               (:file "disk" :if-feature (:or :windows :win32))
+               (:file "net" :if-feature (:or :windows :win32))
+               (:file "process" :if-feature (:or :windows :win32))
                (:file "register"))
   :in-order-to ((test-op (test-op "sysinfo-backend-windows/tests"))))
 

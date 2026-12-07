@@ -1,10 +1,10 @@
 (defsystem "sysinfo-backend-windows"
-  :version "0.1.0"
+  :version "0.1.1"
   :description "Windows backend for sysinfo-protocol (kernel32, ntdll, psapi, iphlpapi)"
   :author "egao1980"
   :license "MIT"
   ;; System DLLs only: nothing to ship.
-  :depends-on ((:version "sysinfo-protocol" "0.1.1") "cffi" "babel")
+  :depends-on ((:version "sysinfo-protocol" "0.1.2") "cffi" "babel")
   :serial t
   :pathname "src"
   :components ((:file "package")
